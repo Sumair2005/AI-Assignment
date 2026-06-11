@@ -1,0 +1,51 @@
+{
+	"system_name": "Fraud Detection System for Digital Payments",
+	"peas": {
+		"performance_measures": [
+			"true_positive_rate",
+			"false_positive_rate",
+			"transaction_processing_latency",
+			"total_financial_loss_mitigated"
+		],
+		"environment": "Global payment gateways, core banking databases, digital merchant platforms, and adversarial cybercriminals.",
+		"actuators": [
+			"transaction_blocker_trigger",
+			"mfa_sms_email_dispatcher",
+			"account_suspension_protocol",
+			"compliance_review_ticket_generator"
+		],
+		"sensors": [
+			"transaction_metadata_stream",
+			"user_behavioral_biometrics_tracker",
+			"device_fingerprint_and_ip_logger",
+			"historical_account_ledger"
+		]
+	},
+	"environment_classification": {
+		"observability": {
+			"choice": "Partially Observable",
+			"justification": "The agent cannot observe the actual intent of the user or unrecorded external context like a physically stolen card."
+		},
+		"agents": {
+			"choice": "Multi-agent",
+			"justification": "The agent interacts with cooperative users and competitive, adversarial fraudsters who actively try to deceive the system."
+		},
+		"determinism": {
+			"choice": "Stochastic",
+			"justification": "The actions of users and fraudsters are unpredictable, meaning identical transaction traits could stem from either legitimate or fraudulent behavior."
+		},
+		"episodic_sequential": {
+			"choice": "Sequential",
+			"justification": "Current decisions to block or allow a transaction alter the user's historical ledger, influencing all future risk assessments for that account."
+		},
+		"static_dynamic": {
+			"choice": "Dynamic",
+			"justification": "The banking environment changes continuously as transactions stream in and fraud tactics evolve while the agent is processing data."
+		},
+		"discrete_continuous": {
+			"choice": "Continuous",
+			"justification": "Core metrics such as transaction monetary amounts, precise timestamps, and geographical distances are continuous variables."
+		}
+	},
+	"utility_function": "U = 0.5 * true_positive_rate - 0.5 * false_positive_rate"
+}
